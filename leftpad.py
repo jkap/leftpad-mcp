@@ -1,7 +1,7 @@
-from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("leftpad")
+
 
 @mcp.tool()
 def leftpad(s: str, length: int, char: str = " ") -> str:
@@ -22,6 +22,7 @@ def leftpad(s: str, length: int, char: str = " ") -> str:
     padding = char * (length - len(s))
     return padding + s
 
+
 @mcp.tool()
 def character_counter(s: str, char: str) -> int:
     """Count occurrences of a character in a string.
@@ -37,5 +38,6 @@ def character_counter(s: str, char: str) -> int:
         raise ValueError("Character to count must be a single character.")
     return s.lower().count(char.lower())
 
+
 if __name__ == "__main__":
-    mcp.run(transport='stdio')
+    mcp.run(transport="stdio")
